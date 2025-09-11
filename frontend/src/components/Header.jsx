@@ -6,16 +6,16 @@ function Header() {
     <header style={styles.header}>
       {/* Logo on left */}
       <div style={styles.logo}>
-        <Link to="/" style={{ textDecoration: "none", color: "inherit" }}>
+        <Link to="/" style={styles.logoLink}>
           🧘 YogaPose
         </Link>
       </div>
 
       {/* Nav links in middle */}
       <nav style={styles.nav}>
-        <Link to="/">Home</Link>
-        <Link to="/about">About Us</Link>
-        <Link to="/how">How to Use</Link>
+        <Link to="/" style={styles.navLink}>Home</Link>
+        <Link to="/about" style={styles.navLink}>About Us</Link>
+        <Link to="/how" style={styles.navLink}>How to Use</Link>
       </nav>
 
       {/* Try Now button on right */}
@@ -27,10 +27,51 @@ function Header() {
 }
 
 const styles = {
-  header: { display: "flex", justifyContent: "space-between", alignItems: "center", padding: "15px", background: "#f8f9fa" },
-  logo: { fontWeight: "bold", fontSize: "20px" },
-  nav: { display: "flex", gap: "15px" },
-  tryBtn: { background: "#007bff", color: "white", padding: "8px 12px", borderRadius: "5px", textDecoration: "none" }
+  header: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    padding: "15px 50px",
+    background: "linear-gradient(to right, #f9f9f9, #eef7f2)",
+    boxShadow: "0 2px 10px rgba(0,0,0,0.05)",
+    position: "sticky",
+    top: 0,
+    zIndex: 100,
+  },
+  logo: {
+    fontWeight: "bold",
+    fontSize: "22px",
+    color: "#2c3e50",
+  },
+  logoLink: {
+    textDecoration: "none",
+    color: "inherit",
+  },
+  nav: {
+    display: "flex",
+    gap: "25px",
+  },
+  navLink: {
+    textDecoration: "none",
+    fontSize: "16px",
+    fontWeight: "500",
+    color: "#2c3e50",
+    transition: "color 0.3s",
+  },
+  tryBtn: {
+    background: "#4CAF50",
+    color: "white",
+    padding: "10px 18px",
+    borderRadius: "25px",
+    textDecoration: "none",
+    fontWeight: "600",
+    fontSize: "15px",
+    transition: "all 0.3s ease",
+  },
 };
+
+// Add hover effects with inline styles
+styles.navLink[":hover"] = { color: "#4CAF50" };
+styles.tryBtn[":hover"] = { background: "#43a047" };
 
 export default Header;
